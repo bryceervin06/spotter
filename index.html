@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'">
 <title>Spotter speed test</title>
 <meta name="theme-color" content="#111512">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,6 +30,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .row{display:flex;gap:12px;align-items:baseline;justify-content:space-between;margin:8px 0}
 #fps{font-weight:800;font-size:88px;line-height:.9}
 .btns{display:flex;gap:12px;margin-top:12px}
+a{color:#d4ff3a}
 #err{color:#ffb39e}
 #detail{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;color:#b9c2b5;overflow-wrap:anywhere}
 #verdict{font-weight:800;font-size:30px;margin:12px 0 4px}
@@ -39,7 +41,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <h1>Speed test</h1>
 <p>This checks how fast your phone can track your body. It takes about 30 seconds.</p>
 <p>Prop up your phone, tap Start, allow the camera, then step back until your whole body shows and move around.</p>
-<p>The video stays on your phone.</p>
+<p>The video stays on your phone. <a href="privacy.html">Privacy and safety</a></p>
 <p id="err" role="alert"></p>
 <button id="start">Start</button>
 </section>

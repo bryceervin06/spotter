@@ -1,7 +1,7 @@
 // Saves the whole app on the phone, so it works offline after the first load.
-const V = 'spotter-1';           // app files: change on every release
+const V = 'spotter-2';           // app files: change on every release
 const BIG = 'spotter-tracking-1'; // tracking files (15 MB): change only when they change
-const APP = ['./', 'web/speedtest.js', 'web/tracker.js', 'web/camera.js', 'web/draw.js', 'core/pose.js', 'manifest.webmanifest',
+const APP = ['./', 'privacy.html', 'web/speedtest.js', 'web/tracker.js', 'web/camera.js', 'web/draw.js', 'core/pose.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-800-normal.woff2'];
 const TRACK = ['vendor/vision_bundle.mjs', 'vendor/wasm/vision_wasm_internal.js', 'vendor/wasm/vision_wasm_internal.wasm', 'model/pose_landmarker_lite.task'];
 self.addEventListener('install', (e) => e.waitUntil((async () => {
