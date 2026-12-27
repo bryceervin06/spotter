@@ -7,7 +7,7 @@ export function drawPose(ctx, pose, angles, mirrored) {
   if (!pose) return;
   const u = Math.max(w, h) / 640, X = (p) => (mirrored ? 1 - p.x : p.x) * w, Y = (p) => p.y * h;
   ctx.lineCap = 'round';
-  for (const pass of [['rgba(0,0,0,.55)', 9], ['#d4ff3a', 5]]) {
+  for (const pass of [['rgba(8,20,54,.7)', 10], ['#ffc61a', 5]]) {
     ctx.strokeStyle = pass[0]; ctx.lineWidth = pass[1] * u;
     ctx.beginPath();
     for (const [a, b] of BONES) {

@@ -1,5 +1,6 @@
 import { createTracker } from './tracker.js';
-import { openCamera, onFrames, keepAwake, cameraError } from './camera.js';
+import { openCamera, onFrames, cameraError } from './camera.js';
+import { keepAwake } from './awake.js';
 import { drawPose } from './draw.js';
 import { jointAngles, median } from '../core/pose.js';
 
@@ -18,7 +19,7 @@ function frame() {
     $('stage').style.setProperty('--ar', canvas.width / canvas.height);
   }
   const t0 = performance.now();
-  const pose = tracker.detect(video);
+  const pose = tracker.detect(video)?.pose;
   const ms = performance.now() - t0;
   drawPose(ctx, pose, pose ? jointAngles(pose, canvas.width / canvas.height) : {}, facing === 'user');
   if (!run) return;
@@ -53,12 +54,13 @@ async function measure(delegate) {
 async function start() {
   if (busy) return;
   busy = true; $('result').hidden = true; $('intro').hidden = true; $('live').hidden = false;
-  let cam;
+  const awakeP = keepAwake(true); let cam;
   try { cam = await openCamera(video, facing); } catch (e) {
     say(cameraError(e)); $('live').hidden = true; $('intro').hidden = false; $('err').textContent = cameraError(e); busy = false; return;
   }
-  const awake = await keepAwake(true);
+
   stop?.(); stop = onFrames(video, frame);
+  const awake = await awakeP;
   const res = [await measure('GPU'), await measure('CPU')];
   const ok = res.filter((r) => !r.failed);
   if (!ok.length) { say('Tracking did not start on this phone. Send me a screenshot of this screen.'); busy = false; return; }

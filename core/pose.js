@@ -49,3 +49,22 @@ export function median(list) {
   const s = [...list].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
+
+export function angle3(a, b, c) {
+  const u = [a.x - b.x, a.y - b.y, a.z - b.z], v = [c.x - b.x, c.y - b.y, c.z - b.z];
+  const d = Math.hypot(...u) * Math.hypot(...v);
+  if (d < 1e-9) return null;
+  return Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / d))) * 180 / Math.PI;
+}
+
+// Picture size of the body, corrected for pose, so walking toward the phone is noticed but bending isn't.
+const RODS = [[11, 12], [23, 24], [11, 23], [12, 24], [11, 13], [12, 14], [23, 25], [24, 26]];
+export function bodyScale(pose, world, aspect) {
+  let a = 0, b = 0;
+  for (const [i, j] of RODS) {
+    if (Math.min(vis(pose[i]), vis(pose[j])) < 0.5) continue;
+    a += Math.hypot((pose[i].x - pose[j].x) * aspect, pose[i].y - pose[j].y);
+    b += Math.hypot(world[i].x - world[j].x, world[i].y - world[j].y);
+  }
+  return b > 0.15 ? a / b : null;
+}
